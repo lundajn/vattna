@@ -6,12 +6,13 @@
     { id: "fredskalla", name: "Fredskalla", floor: "Plan 2", interval: 7 },
     { id: "ginsengfikus", name: "Ginsengfikus", floor: "Vardagsrum", interval: 7 },
     { id: "anthurium", name: "Anthurium", floor: "Vardagsrum", interval: 7 },
+    { id: "julkaktus", name: "Julkaktus", floor: "Vardagsrum", interval: 7 },
     { id: "paraplyaralia", name: "Paraplyaralia", floor: "Lekrum", interval: 7 },
-    { id: "bergpalm", name: "Bergpalm", floor: "Gustafs rum", interval: 7 },
+    { id: "bergpalm", name: "Bergpalm", floor: "Lekrum", interval: 7 },
     { id: "gummitrad", name: "Gummiträd", floor: "Vardagsrum", interval: 14 },
     { id: "aeonium", name: "Aeonium", floor: "Vardagsrum", interval: 14 },
-    { id: "peperomia", name: "Peperomia", floor: "Vardagsrum", interval: 14 },
-    { id: "clusia", name: "Clusia", floor: "Lekrum", interval: 14 },
+    { id: "peperomia", name: "Peperomia", floor: "Tvättstuga", interval: 14 },
+    { id: "clusia", name: "Clusia", floor: "Gustafs rum", interval: 14 },
     { id: "orkide", name: "Orkidé", floor: "Vardagsrum", interval: 14, note: "doppvattnas" },
     { id: "svarrmorstunga_rund", name: "Svärmorstunga rund", floor: "Nils rum", interval: 28 },
     { id: "svarrmorstunga_gra", name: "Svärmorstunga grå kruka", floor: "Williams rum", interval: 28 },
@@ -29,6 +30,7 @@
     { id: "Gustafs rum", label: "Gustafs rum" },
     { id: "Nils rum", label: "Nils rum" },
     { id: "Williams rum", label: "Williams rum" },
+    { id: "Tvättstuga", label: "Tvättstuga" },
     { id: "Plan 2", label: "Plan 2" }
   ];
 
