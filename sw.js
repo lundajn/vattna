@@ -1,4 +1,4 @@
-const CACHE = "vattna-lundin-v8";
+const CACHE = "vattna-lundin-v9";
 const ASSETS = [
   "./",
   "./index.html",
@@ -25,7 +25,8 @@ const ASSETS = [
   "./icons/svarrmorstunga_brun.webp",
   "./icons/euphorbia.webp",
   "./icons/zamioculcas.webp",
-  "./icons/julkaktus.webp"
+  "./icons/julkaktus.webp",
+  "./icons/julkaktus_vit.webp"
 ];
 
 self.addEventListener("install", (event) => {
