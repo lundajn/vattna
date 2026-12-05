@@ -292,7 +292,23 @@ img { display: block; max-width: 100%; }
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
 }
 .card.due .meter > span { background: linear-gradient(90deg, #d08a3a, var(--due)); }
-.status-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.status-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-top: -2px; }
+.due-in {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ok);
+  flex: 1;
+  min-width: 0;
+}
+.due-in.due { color: var(--due); }
+.due-in.soon { color: var(--soon); }
+.due-in.ok { color: var(--ok); }
+.status-row .card-meta {
+  margin: 0;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
 .pill {
   font-size: 11px;
   font-weight: 700;

@@ -1,4 +1,4 @@
-const CACHE = "vattna-lundin-v9";
+const CACHE = "vattna-lundin-v10";
 const ASSETS = [
   "./",
   "./index.html",

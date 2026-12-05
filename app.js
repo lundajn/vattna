@@ -165,6 +165,44 @@
     return span - (now - last);
   }
 
+  /* Kalenderdatum i Stockholm som YYYY-MM-DD. */
+  function stockholmDay(date) {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit"
+    }).format(date);
+  }
+
+  /* Hela kalenderdagar från `from` till `to` i Stockholm (inte avrundade timmar). */
+  function calendarDaysUntil(from, to) {
+    const parts = (s) => s.split("-").map(Number);
+    const [fy, fm, fd] = parts(stockholmDay(from));
+    const [ty, tm, td] = parts(stockholmDay(to));
+    return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
+  }
+
+  function dueAt(plant, now = new Date()) {
+    const last = lastWatered(plant.id);
+    if (!last) return null;
+    return new Date(last.getTime() + intervalDays(plant, nowDate(now)) * 86400000);
+  }
+
+  /* Antal kalenderdagar till nästa vattning (0 = i dag, negativt = sen). null = aldrig vattnad. */
+  function daysUntilDue(plant, now = new Date()) {
+    const at = dueAt(plant, now);
+    if (!at) return null;
+    return calendarDaysUntil(now, at);
+  }
+
+  function dueInText(plant, now = new Date()) {
+    const days = daysUntilDue(plant, now);
+    if (days === null) return "Dags nu";
+    if (days > 1) return `Vattna om ${days} dagar`;
+    if (days === 1) return "Vattna i morgon";
+    if (days === 0) return "Dags i dag";
+    if (days === -1) return "Sen med 1 dag";
+    return `Sen med ${-days} dagar`;
+  }
+
   const ROOM_ORDER = FILTERS.filter((f) => f.id !== "due" && f.id !== "all").map((f) => f.id);
   const PLANT_ORDER = Object.fromEntries(PLANTS.map((p, i) => [p.id, i]));
 
@@ -327,8 +365,12 @@
       card.classList.add("ok", "pop");
       const bar = card.querySelector(".meter > span");
       if (bar) bar.style.width = "100%";
-      const pill = card.querySelector(".pill");
-      if (pill) { pill.className = "pill ok"; pill.textContent = "OK"; }
+      const dueEl = card.querySelector(".due-in");
+      const plant = plantById(id);
+      if (dueEl && plant) {
+        dueEl.className = "due-in ok";
+        dueEl.textContent = dueInText(plant);
+      }
       const pct = card.querySelector(".status-row .card-meta");
       if (pct) pct.textContent = "100%";
     });
@@ -437,7 +479,7 @@
     grid.innerHTML = plants.map((p) => {
       const st = statusOf(p, now);
       const m = moisture(p, now);
-      const label = st === "due" ? "Dags nu" : st === "soon" ? "Snart" : "OK";
+      const when = dueInText(p, now);
       const note = p.note ? ` · ${p.note}` : "";
       const pct = Math.round(m * 100);
       return `
@@ -448,7 +490,7 @@
             <p class="card-meta">${p.floor}${note}</p>
             <div class="meter" aria-hidden="true"><span style="width:${pct}%"></span></div>
             <div class="status-row">
-              <span class="pill ${st}">${label}</span>
+              <span class="due-in ${st}">${when}</span>
               <span class="card-meta">${pct}%</span>
             </div>
             <button type="button" class="water-btn" data-water="${p.id}" aria-label="Vattna ${p.name}">💧</button>
